@@ -66,7 +66,7 @@ while True:
         case "Current Health":
                     for x,y in current_health.items():
                         print(x + "'s current health is",y)
-        case "Name change":
+        case "Name Change":
               while True:
                     prev = input("choose a player name to modify\n").strip().title()
                     if prev in name.keys():
