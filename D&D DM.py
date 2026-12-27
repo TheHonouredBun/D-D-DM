@@ -4,6 +4,8 @@ name ={}
 health_stats = {}
 current_health = {}
 CharacterACs = {}
+max_spell_slots = {}
+spell_slots_left = {}
 numofc = 0
 
 def initCharacterStats(charactername):
@@ -15,16 +17,29 @@ def initCharacterStats(charactername):
             pass
         try:
             if health > 0:
-                    armorclass = input("What is the AC of " + charactername + "?\n").strip()
-                    try:
-                        armorclass = int(armorclass)
-                    except:
-                        pass
-                    try:
-                        if armorclass > 0:
-                            break
-                    except:
-                            print("Enter a whole non zero number")
+                    break
+        except:
+            print("Enter a whole non zero number")
+    while True:
+        armorclass = input("What is the AC of " + charactername + "?\n").strip()
+        try:
+            armorclass = int(armorclass)
+        except:
+            pass
+        try:
+            if armorclass > 0:
+                break
+        except:
+            print("Enter a whole non zero number")
+    while True:
+        spell = input("How many spell slots does", charactername, "have?\n").strip()
+        try:
+            spell = int(armorclass)
+        except:
+            pass
+        try:
+            if spell > 0:
+                break                 
         except:
             print("Enter a whole non zero number")
     health_stats[charactername] = health
