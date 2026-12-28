@@ -18,6 +18,116 @@ enemy_catalog = {
 #data is stored in a format of [health,AC,strength modifier,dex modifier,consitution modifier,intelligence modifier,wisdom modifier, Charisma modifier]
 numofc = 0
 
+def get_modifier_value(type,state):
+    match state:
+        case "Positive" | "Negative":
+            while True:
+                modifier = input("What is the "+ type + " modifier for your enemy\n").strip()
+                try:
+                    modifier = int(modifier)
+                except:
+                    pass
+                try:
+                    if modifier >= 0:
+                        if modifier == 0:
+                            print("Next time the modifier is a 0 choose Neutral but this time, I will let it slide")
+                            return(+0)
+                        else:
+                            break
+                except:
+                    print("Enter a whole non zero number")  
+        case "Neutral":
+            return(+0)
+    if state == "Positive":
+        return(int("+" + str(modifier)))
+    elif state == "Negative":
+            return(int("-" + str(modifier)))
+    else:
+        pass
+def enemy():
+    while True:
+        enemyname = input("what is your enemy's name\n").strip().title()
+        if enemyname != "":
+                print(enemyname)
+                break
+        elif enemyname == "Quit":
+            return
+        else:
+            print("enter a name or type quit to exit")
+    while True:
+        enemyhealth = input("What is the maximum health for your enemy").strip()
+        try:
+            enemyhealth = int(enemyhealth)
+        except:
+            pass
+        try:
+            if enemyhealth > 0:
+                break
+        except:
+            print("Enter a whole non zero number")
+    while True:
+            enemyAC = input("What is", enemyname + "'s AC?\n").strip()
+            try:
+                enemyAC = int(enemyAC)
+            except:
+                pass
+            try:
+                if enemyAC > 0:
+                    break
+            except:
+                print("Enter a whole non zero number")
+    while True:
+        tempans = input("Is the enemy's strength modifier positive, negative or neutral?").strip().capitalize()
+        match tempans:
+            case "Positive" | "Negative" | "Neutral":
+                strmod = get_modifier_value("strength",tempans)
+                break 
+            case _:
+                print("enter a valid choice")
+    while True:
+        tempans = input("Is the enemy's dexterity modifier positive, negative or neutral?").strip().capitalize()
+        match tempans:
+            case "Positive" | "Negative" | "Neutral":
+                dexmod = get_modifier_value("dexterity",tempans)
+                break 
+            case _:
+                print("enter a valid choice")
+    while True:
+        tempans = input("Is the enemy's constituition modifier positive, negative or neutral?").strip().capitalize()
+        match tempans:
+            case "Positive" | "Negative" | "Neutral":
+                conmod = get_modifier_value("constituition",tempans)
+                break 
+            case _:
+                print("enter a valid choice")
+    while True:
+        tempans = input("Is the enemy's intelligence modifier positive, negative or neutral?").strip().capitalize()
+        match tempans:
+            case "Positive" | "Negative" | "Neutral":
+                intmod = get_modifier_value("intelligence",tempans)
+                break 
+            case _:
+                print("enter a valid choice")        
+    while True:
+        tempans = input("Is the enemy's wisdom modifier positive, negative or neutral?").strip().capitalize()
+        match tempans:
+            case "Positive" | "Negative" | "Neutral":
+                wismod = get_modifier_value("wisdom",tempans)
+                break 
+            case _:
+                print("enter a valid choice")
+    while True:
+        tempans = input("Is the enemy's charisma modifier positive, negative or neutral?").strip().capitalize()
+        match tempans:
+            case "Positive" | "Negative" | "Neutral":
+                chamod = get_modifier_value("charisma",tempans)
+                break 
+            case _:
+                print("enter a valid choice")
+    enemy_catalog[enemyname] = [enemyhealth,enemyAC,strmod,dexmod,conmod,intmod,wismod,chamod]
+    for x,y in enemy_catalog.items():
+        print(x,y)
+
 def initCharacterStats(charactername):
     while True:
         health = input("What is the maximum health of " + charactername + "?\n").strip()
@@ -42,7 +152,7 @@ def initCharacterStats(charactername):
         except:
             print("Enter a whole non zero number")
     while True:
-        spell = input("How many spell slots does", charactername, "have?\n").strip()
+        spell = input("How many spell slots does "+ charactername + " have?\n").strip()
         try:
             spell = int(armorclass)
         except:
@@ -105,9 +215,18 @@ while True:
                             time.sleep(0.5)
                               
         case "Help":
-            print("Type help for help\ntype name change to change a players name\nType Current health for all character's current healths\nType maximum health for all character's maximum healths\nType AC for all character's ACs\ntype spell slots to see how many spell slots a player has left\ntype encounter to run an encounter")
-        case "End":#put as last case
-            stored_max_health = json.dump(health_stats)
+            print("Type help for help")
+            print("type name change to change a players name")
+            print("Type Current health for all character's current healths")
+            print("Type maximum health for all character's maximum healths")
+            print("Type AC for all character's ACs")
+            print("type spell slots to see how many spell slots a player has left")
+            print("type encounter to run an encounter")
+            print("Type add enemy to add a new enemy")
+
+        case "Add Enemy":
+            enemy()
+        case "End":#put as second to last case
             break
         case _:
             print("Enter applicable action. Type help for a list of applicable actions")
