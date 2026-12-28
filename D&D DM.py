@@ -24,6 +24,7 @@ def rolld20():
     random.shuffle(d20)
     result = d20[1]
     print(result)
+    return result
     
 def get_modifier_value(type,state,kind = "enemy"):
     match state:
@@ -249,7 +250,7 @@ def combat():
         if enemytype in enemy_catalog:
             print("Valid enemy")
             while True:
-                tag = input("type a easy to remeber tag for this enemy for this combat like \"goblin 1\"\n").strip().title()
+                tag = input("type a easy to remember tag for this enemy for this combat like \"goblin 1\"\n").strip().title()
                 if tag != "":
                     break
                 print("type a tag for the enemy like \"goblin 1\"")
@@ -267,17 +268,36 @@ def combat():
                 time.sleep(0.3)
     print("ask your players to role for initative")
     while True:
-        choice = input("do you want to roll for the enemy's initative or can the system do it for you\ntype 1 if you want to do it yourself\n type 2 if you want the system to do it for you\n").strip()
-        if choice == ("1" or "2"):
+        choice = input("do you want to roll for the enemy's initative or can the system do it for you\ntype 1 if you want to do it yourself\ntype 2 if you want the system to do it for you\n").strip().capitalize()
+        if choice == "1" or choice == "2":
             break
         elif choice == "Quit":
             return
         else:
             print("type either 1 or 2. if you want to quit type quit")
             time.sleep(1)
-    if choice == 2:
-        rolld20()
-combat()
+    if choice == "2":
+        for x in incombat.keys():
+            key = x
+            print(key)
+            incombat[key].append(rolld20() + incombat[key][3])
+            print(incombat[key])
+    else:
+        for x in incombat.keys():
+            key = x
+            while True:
+                    roll = input("what did you roll for initative for " + key + "?(just the roll from the dice)\n").strip()
+                    try:
+                        roll = int(roll)
+                    except:
+                        pass
+                    try:
+                        if roll > 0:
+                            break
+                    except:
+                        print("enter a whole non zero number")
+            incombat[key].append(roll + incombat[key][3])
+
 while True:
     numrequested = input("How many players are in your campaign?\n").strip()
     try:
