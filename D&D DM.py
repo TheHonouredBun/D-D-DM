@@ -15,20 +15,10 @@ enemy_catalog = {
     "Kobold":[5,12,-2,+2,-1,-1,-2,-1],
     "Wolf":[11,13,+1,+2,+1,-4,+1,-2]
                  }
+incombat =  {}
+numofc = 0
 #count from zero
 #data is stored in a format of [health,AC,strength modifier,dex modifier,consitution modifier,intelligence modifier,wisdom modifier, Charisma modifier]
-numofc = 0
-class enemy:
-    def __init__(self,health,AC,strength,dexterity,constituition,intelligence,wisdom,charisma,id):
-        self.id = id
-        self.health = health
-        self.AC = AC
-        self.strength = strength
-        self.dexterity = dexterity
-        self.constituition = constituition
-        self.intelligence = intelligence
-        self.wisdom = wisdom
-        self.charisma = charisma
 def get_modifier_value(type,state,kind = "enemy"):
     match state:
         case "Positive" | "Negative":
@@ -237,13 +227,40 @@ def initCharacterName(characternum):
             print("Enter a valid name")
 def combat():
     cnum = 0
-    enemynum = input("How many enemies are in the combat?\n")
-    while cnum < enemynum:
-        cnum += 1
-        enemytype = input("what is the type of the enemy " + cnum + "\n").strip().title()
+    while True:
+        enemynum = input("How many enemies are in combat?\n").strip()
+        try:
+            enemynum = int(enemynum)
+        except:
+            pass
+        try:
+            if enemynum > 0:
+                break
+        except:
+            print("enter a whole non zero number")
+    while cnum < enemynum: 
+        enemytype = input("what is the type of the enemy " + str(cnum + 1) + "\n").strip().title()
         if enemytype in enemy_catalog:
             print("Valid enemy")
-            enemy(*enemy_catalog[enemytype],cnum)
+            while True:
+                tag = input("type a easy to remeber tag for this enemy for this combat like \"goblin 1\"\n").strip().title()
+                if tag != "":
+                    break
+                print("type a tag for the enemy like \"goblin 1\"")
+            incombat[tag] = enemy_catalog[enemytype]
+            print(cnum + 1)
+            cnum += 1
+            print(incombat)
+        elif enemytype == "Quit":
+            return
+            #how are you a person
+        else:
+            print("type one of the following enemys or type quit to quit")
+            time.sleep(0.5)
+            for x in enemy_catalog.keys():
+                print(x)
+                time.sleep(0.3)
+    
 combat()
 while True:
     numrequested = input("How many players are in your campaign?\n").strip()
