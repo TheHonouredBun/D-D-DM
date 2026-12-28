@@ -1,4 +1,4 @@
-import time, json
+import time, sqlite3
 print("WELCOME TO DM HELP")
 name ={}
 health_stats = {}
@@ -127,7 +127,6 @@ def enemy():
     enemy_catalog[enemyname] = [enemyhealth,enemyAC,strmod,dexmod,conmod,intmod,wismod,chamod]
     for x,y in enemy_catalog.items():
         print(x,y)
-
 def initCharacterStats(charactername):
     while True:
         health = input("What is the maximum health of " + charactername + "?\n").strip()
@@ -174,7 +173,6 @@ def initCharacterName(characternum):
             break
         else:
             print("Enter a valid name")
-
 while True:
     numrequested = input("How many players are in your campaign?\n").strip()
     try:
@@ -186,11 +184,9 @@ while True:
             break
     except:
         print("Enter a whole non zero number")
-
 while numofc < numrequested:
     numofc += 1
     initCharacterName(str(numofc))
-
 while True:
     reply = input("What do you want to do?\n").strip().title()
     match reply:
