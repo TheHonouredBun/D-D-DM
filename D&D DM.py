@@ -4,6 +4,7 @@ name ={}
 health_stats = {}
 current_health = {}
 CharacterACs = {}
+character_modifiers = {}
 max_spell_slots = {}
 spell_slots_left = {}
 enemy_catalog = {
@@ -18,11 +19,11 @@ enemy_catalog = {
 #data is stored in a format of [health,AC,strength modifier,dex modifier,consitution modifier,intelligence modifier,wisdom modifier, Charisma modifier]
 numofc = 0
 
-def get_modifier_value(type,state):
+def get_modifier_value(type,state,kind = "enemy"):
     match state:
         case "Positive" | "Negative":
             while True:
-                modifier = input("What is the "+ type + " modifier for your enemy\n").strip()
+                modifier = input("What is the "+ type + " modifier for your " + kind + "\n").strip()
                 try:
                     modifier = int(modifier)
                 except:
@@ -55,7 +56,7 @@ def enemy():
         else:
             print("enter a name or type quit to exit")
     while True:
-        enemyhealth = input("What is the maximum health for your enemy").strip()
+        enemyhealth = input("What is the maximum health for your enemy\n").strip()
         try:
             enemyhealth = int(enemyhealth)
         except:
@@ -77,7 +78,7 @@ def enemy():
             except:
                 print("Enter a whole non zero number")
     while True:
-        tempans = input("Is the enemy's strength modifier positive, negative or neutral?").strip().capitalize()
+        tempans = input("Is the enemy's strength modifier positive, negative or neutral?\n").strip().capitalize()
         match tempans:
             case "Positive" | "Negative" | "Neutral":
                 strmod = get_modifier_value("strength",tempans)
@@ -85,7 +86,7 @@ def enemy():
             case _:
                 print("enter a valid choice")
     while True:
-        tempans = input("Is the enemy's dexterity modifier positive, negative or neutral?").strip().capitalize()
+        tempans = input("Is the enemy's dexterity modifier positive, negative or neutral?\n").strip().capitalize()
         match tempans:
             case "Positive" | "Negative" | "Neutral":
                 dexmod = get_modifier_value("dexterity",tempans)
@@ -93,7 +94,7 @@ def enemy():
             case _:
                 print("enter a valid choice")
     while True:
-        tempans = input("Is the enemy's constituition modifier positive, negative or neutral?").strip().capitalize()
+        tempans = input("Is the enemy's constituition modifier positive, negative or neutral?\n").strip().capitalize()
         match tempans:
             case "Positive" | "Negative" | "Neutral":
                 conmod = get_modifier_value("constituition",tempans)
@@ -101,7 +102,7 @@ def enemy():
             case _:
                 print("enter a valid choice")
     while True:
-        tempans = input("Is the enemy's intelligence modifier positive, negative or neutral?").strip().capitalize()
+        tempans = input("Is the enemy's intelligence modifier positive, negative or neutral?\n").strip().capitalize()
         match tempans:
             case "Positive" | "Negative" | "Neutral":
                 intmod = get_modifier_value("intelligence",tempans)
@@ -109,7 +110,7 @@ def enemy():
             case _:
                 print("enter a valid choice")        
     while True:
-        tempans = input("Is the enemy's wisdom modifier positive, negative or neutral?").strip().capitalize()
+        tempans = input("Is the enemy's wisdom modifier positive, negative or neutral?\\n").strip().capitalize()
         match tempans:
             case "Positive" | "Negative" | "Neutral":
                 wismod = get_modifier_value("wisdom",tempans)
@@ -117,7 +118,7 @@ def enemy():
             case _:
                 print("enter a valid choice")
     while True:
-        tempans = input("Is the enemy's charisma modifier positive, negative or neutral?").strip().capitalize()
+        tempans = input("Is the enemy's charisma modifier positive, negative or neutral?\n").strip().capitalize()
         match tempans:
             case "Positive" | "Negative" | "Neutral":
                 chamod = get_modifier_value("charisma",tempans)
@@ -164,6 +165,57 @@ def initCharacterStats(charactername):
     health_stats[charactername] = health
     CharacterACs[charactername] = armorclass
     current_health[charactername] = health
+    while True:
+        tempans = input("Is the character's strength modifier positive, negative or neutral?\n").strip().capitalize()
+        match tempans:
+            case "Positive" | "Negative" | "Neutral":
+                strmod = get_modifier_value("strength",tempans,"character")
+                break 
+            case _:
+                print("enter a valid number")
+    while True:
+        tempans = input("Is the character's dexterity modifier positive, negative or neutral?\n").strip().capitalize()
+        match tempans:
+            case "Positive" | "Negative" | "Neutral":
+                dexmod = get_modifier_value("dexterity",tempans,"character")
+                break 
+            case _:
+                print("enter a valid number")
+    while True:
+        tempans = input("Is the character's constituition modifier positive, negative or neutral?\n").strip().capitalize()
+        match tempans:
+            case "Positive" | "Negative" | "Neutral":
+                conmod = get_modifier_value("constituition",tempans,"character")
+                break 
+            case _:
+                print("enter a valid number")
+    while True:
+        tempans = input("Is the character's intelligence modifier positive, negative or neutral?\n").strip().capitalize()
+        match tempans:
+            case "Positive" | "Negative" | "Neutral":
+                intmod = get_modifier_value("intelligence",tempans,"character")
+                break 
+            case _:
+                print("enter a valid number")        
+    while True:
+        tempans = input("Is the character's wisdom modifier positive, negative or neutral?\n").strip().capitalize()
+        match tempans:
+            case "Positive" | "Negative" | "Neutral":
+                wismod = get_modifier_value("wisdom",tempans,"character")
+                break 
+            case _:
+                print("enter a valid number")
+    while True:
+        tempans = input("Is the character's charisma modifier positive, negative or neutral?\n").strip().capitalize()
+        match tempans:
+            case "Positive" | "Negative" | "Neutral":
+                chamod = get_modifier_value("charisma",tempans,"character")
+                break 
+            case _:
+                print("enter a valid number")
+    character_modifiers[charactername] = [strmod,dexmod,conmod,intmod,wismod,chamod]
+    for x,y in character_modifiers.items():
+        print(x,y)
 def initCharacterName(characternum):
     while True:
         charactername = input("What is the name of player " + characternum + "?\n").title().strip()
@@ -209,7 +261,6 @@ while True:
                         for x in name.keys():
                             print(x)
                             time.sleep(0.5)
-                              
         case "Help":
             print("Type help for help")
             print("type name change to change a players name")
