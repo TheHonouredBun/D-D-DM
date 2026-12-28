@@ -18,7 +18,17 @@ enemy_catalog = {
 #count from zero
 #data is stored in a format of [health,AC,strength modifier,dex modifier,consitution modifier,intelligence modifier,wisdom modifier, Charisma modifier]
 numofc = 0
-
+class enemy:
+    def __init__(self,health,AC,strength,dexterity,constituition,intelligence,wisdom,charisma,id):
+        self.id = id
+        self.health = health
+        self.AC = AC
+        self.strength = strength
+        self.dexterity = dexterity
+        self.constituition = constituition
+        self.intelligence = intelligence
+        self.wisdom = wisdom
+        self.charisma = charisma
 def get_modifier_value(type,state,kind = "enemy"):
     match state:
         case "Positive" | "Negative":
@@ -45,7 +55,7 @@ def get_modifier_value(type,state,kind = "enemy"):
             return(int("-" + str(modifier)))
     else:
         pass
-def enemy():
+def enemys():
     while True:
         enemyname = input("what is your enemy's name\n").strip().title()
         if enemyname != "":
@@ -225,6 +235,16 @@ def initCharacterName(characternum):
             break
         else:
             print("Enter a valid name")
+def combat():
+    cnum = 0
+    enemynum = input("How many enemies are in the combat?\n")
+    while cnum < enemynum:
+        cnum += 1
+        enemytype = input("what is the type of the enemy " + cnum + "\n").strip().title()
+        if enemytype in enemy_catalog:
+            print("Valid enemy")
+            enemy(*enemy_catalog[enemytype],cnum)
+combat()
 while True:
     numrequested = input("How many players are in your campaign?\n").strip()
     try:
@@ -270,9 +290,11 @@ while True:
             print("type spell slots to see how many spell slots a player has left")
             print("type encounter to run an encounter")
             print("Type add enemy to add a new enemy")
-
+            print("Type combat to start combat")
         case "Add Enemy":
-            enemy()
+            enemys()
+        case "Combat":
+            pass
         case "End":#put as second to last case
             break
         case _:
