@@ -1,4 +1,4 @@
-import time, sqlite3
+import time, random, sqlite3
 print("WELCOME TO DM HELP")
 name ={}
 health_stats = {}
@@ -17,8 +17,14 @@ enemy_catalog = {
                  }
 incombat =  {}
 numofc = 0
+d20 = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
 #count from zero
 #data is stored in a format of [health,AC,strength modifier,dex modifier,consitution modifier,intelligence modifier,wisdom modifier, Charisma modifier]
+def rolld20():
+    random.shuffle(d20)
+    result = d20[1]
+    print(result)
+    
 def get_modifier_value(type,state,kind = "enemy"):
     match state:
         case "Positive" | "Negative":
@@ -248,7 +254,6 @@ def combat():
                     break
                 print("type a tag for the enemy like \"goblin 1\"")
             incombat[tag] = enemy_catalog[enemytype]
-            print(cnum + 1)
             cnum += 1
             print(incombat)
         elif enemytype == "Quit":
@@ -260,7 +265,18 @@ def combat():
             for x in enemy_catalog.keys():
                 print(x)
                 time.sleep(0.3)
-    
+    print("ask your players to role for initative")
+    while True:
+        choice = input("do you want to roll for the enemy's initative or can the system do it for you\ntype 1 if you want to do it yourself\n type 2 if you want the system to do it for you\n").strip()
+        if choice == ("1" or "2"):
+            break
+        elif choice == "Quit":
+            return
+        else:
+            print("type either 1 or 2. if you want to quit type quit")
+            time.sleep(1)
+    if choice == 2:
+        rolld20()
 combat()
 while True:
     numrequested = input("How many players are in your campaign?\n").strip()
@@ -308,10 +324,13 @@ while True:
             print("type encounter to run an encounter")
             print("Type add enemy to add a new enemy")
             print("Type combat to start combat")
+            print("Type d20 to roll  a d20")
         case "Add Enemy":
             enemys()
+        case "D20":
+            rolld20()
         case "Combat":
-            pass
+            combat()
         case "End":#put as second to last case
             break
         case _:
