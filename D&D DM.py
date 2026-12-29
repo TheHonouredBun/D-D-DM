@@ -17,6 +17,8 @@ incombat =  {}
 numofc = 0
 d20 = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
 characterinitative = {}
+enemytags = {}
+
 #count from zero
 #data is stored in a format of [health,AC,strength modifier,dex modifier,consitution modifier,intelligence modifier,wisdom modifier, Charisma modifier]
 def rolld20():
@@ -232,6 +234,8 @@ def initCharacterName(characternum):
         else:
             print("Enter a valid name")
 def combat():
+    initativeorder = {}
+    enemytags = {}
     cnum = 0
     while True:
         enemynum = input("How many enemies are in combat?\n").strip()
@@ -276,11 +280,14 @@ def combat():
             print("type either 1 or 2. if you want to quit type quit")
             time.sleep(1)
     if choice == "2":
+        rnum = 0
         for x in incombat.keys():
             key = x
-            print(key)
-            incombat[key].append(rolld20() + incombat[key][3])
-            print(incombat[key])
+            roll = rolld20()
+            incombat[key].append(roll + incombat[key][3])
+            rnum += 1
+            initativeorder[roll + incombat[key][3]] = key
+        print("generated initatives for " + str(rnum) + " enemy/enemies")
     else:
         for x in incombat.keys():
             key = x
@@ -291,11 +298,12 @@ def combat():
                     except:
                         pass
                     try:
-                        if roll > 0:
+                        if roll > 0 and roll < 21:
                             break
                     except:
-                        print("enter a whole non zero number")
+                        print("enter a valid result from a d20")
             incombat[key].append(roll + incombat[key][3])
+            initativeorder[roll + character_stats[key][3]] = key
     print(r" _     _                             _                                _ _    _   _       _                         _     _ _       _   _             ")
     print(r"| |___| |_    _ _ ___ _ _ ___    ___| |___ _ _ ___ ___ ___    ___ ___| | |  | |_| |_ ___|_|___    ___ _ _ _ ___   |_|___|_| |_ ___| |_|_|_ _ ___ ___ ")
     print(r"| | -_|  _|  | | | . | | |  _|  | . | | .'| | | -_|  _|_ -|  |  _| . | | |  |  _|   | -_| |  _|  | . | | | |   |  | |   | |  _| .'|  _| | | | -_|_ -|")
@@ -303,20 +311,25 @@ def combat():
     print(r"             |___|              |_|       |___|                                                                                                      ")
     time.sleep(1)
     print("dont take that away from them")
+    characterinitative = {}
     for x in character_stats.keys():
             key = x
             while True:
-                    roll = input("what did your player roll for initative for the character " + key + "?(just the roll from the dice)\n").strip()
-                    try:
-                        roll = int(roll)
-                    except:
-                        pass
-                    try:
-                        if roll > 0:
-                            break
-                    except:
-                        print("enter a whole non zero number")
-            character_stats[key].append(roll + character_stats[key][3])
+                roll = input("what did your player roll for initative for the character " + key + "?(just the roll from the dice)\n").strip()
+                try:
+                    roll = int(roll)
+                except:
+                    pass
+                try:
+                    if roll > 0 and roll < 21:
+                        break
+                except:
+                    print("enter a vaid result from a d20")
+            characterinitative[key] = (roll + character_stats[key][3])
+            initativeorder[roll + character_stats[key][3]] = key
+    print(initativeorder)
+    initativeorder = dict(sorted(initativeorder.items(),reverse=True))
+    print(initativeorder)
 
 while True:
     numrequested = input("How many players are in your campaign?\n").strip()
