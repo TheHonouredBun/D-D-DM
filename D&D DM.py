@@ -16,6 +16,7 @@ enemy_catalog = {
 incombat =  {}
 numofc = 0
 d20 = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
+characterinitative = {}
 #count from zero
 #data is stored in a format of [health,AC,strength modifier,dex modifier,consitution modifier,intelligence modifier,wisdom modifier, Charisma modifier]
 def rolld20():
@@ -295,7 +296,28 @@ def combat():
                     except:
                         print("enter a whole non zero number")
             incombat[key].append(roll + incombat[key][3])
-    print("Let your players roll their own initative")
+    print(r" _     _                             _                                _ _    _   _       _                         _     _ _       _   _             ")
+    print(r"| |___| |_    _ _ ___ _ _ ___    ___| |___ _ _ ___ ___ ___    ___ ___| | |  | |_| |_ ___|_|___    ___ _ _ _ ___   |_|___|_| |_ ___| |_|_|_ _ ___ ___ ")
+    print(r"| | -_|  _|  | | | . | | |  _|  | . | | .'| | | -_|  _|_ -|  |  _| . | | |  |  _|   | -_| |  _|  | . | | | |   |  | |   | |  _| .'|  _| | | | -_|_ -|")
+    print(r"|_|___|_|    |_  |___|___|_|    |  _|_|__,|_  |___|_| |___|  |_| |___|_|_|  |_| |_|_|___|_|_|    |___|_____|_|_|  |_|_|_|_|_| |__,|_| |_|\_/|___|___|")
+    print(r"             |___|              |_|       |___|                                                                                                      ")
+    time.sleep(1)
+    print("dont take that away from them")
+    for x in character_stats.keys():
+            key = x
+            while True:
+                    roll = input("what did your player roll for initative for the character " + key + "?(just the roll from the dice)\n").strip()
+                    try:
+                        roll = int(roll)
+                    except:
+                        pass
+                    try:
+                        if roll > 0:
+                            break
+                    except:
+                        print("enter a whole non zero number")
+            character_stats[key].append(roll + character_stats[key][3])
+
 while True:
     numrequested = input("How many players are in your campaign?\n").strip()
     try:
@@ -363,6 +385,7 @@ while True:
         case "Combat":
             combat()
         case "End":#put as second to last case
+            print("Thanks to https://patorjk.com/software for the ascii text")
             break
         case _:
             print("Enter applicable action. Type help for a list of applicable actions")
