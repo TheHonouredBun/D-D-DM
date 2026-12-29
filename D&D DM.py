@@ -1,10 +1,8 @@
 import time, random, sqlite3
 print("WELCOME TO DM HELP")
 name ={}
-health_stats = {}
-current_health = {}
-CharacterACs = {}
-character_modifiers = {}
+maxhealth = {}
+character_stats = {}
 max_spell_slots = {}
 spell_slots_left = {}
 enemy_catalog = {
@@ -169,9 +167,6 @@ def initCharacterStats(charactername):
                 break                 
         except:
             print("Enter a whole non zero number")
-    health_stats[charactername] = health
-    CharacterACs[charactername] = armorclass
-    current_health[charactername] = health
     while True:
         tempans = input("Is the character's strength modifier positive, negative or neutral?\n").strip().capitalize()
         match tempans:
@@ -179,7 +174,7 @@ def initCharacterStats(charactername):
                 strmod = get_modifier_value("strength",tempans,"character")
                 break 
             case _:
-                print("enter a valid number")
+                print("enter a valid choice from negative, positive, or neutral")
     while True:
         tempans = input("Is the character's dexterity modifier positive, negative or neutral?\n").strip().capitalize()
         match tempans:
@@ -187,7 +182,7 @@ def initCharacterStats(charactername):
                 dexmod = get_modifier_value("dexterity",tempans,"character")
                 break 
             case _:
-                print("enter a valid number")
+                print("enter a valid choice from negative, positive, or neutral")
     while True:
         tempans = input("Is the character's constituition modifier positive, negative or neutral?\n").strip().capitalize()
         match tempans:
@@ -195,7 +190,7 @@ def initCharacterStats(charactername):
                 conmod = get_modifier_value("constituition",tempans,"character")
                 break 
             case _:
-                print("enter a valid number")
+                print("enter a valid choice from negative, positive, or neutral")
     while True:
         tempans = input("Is the character's intelligence modifier positive, negative or neutral?\n").strip().capitalize()
         match tempans:
@@ -203,7 +198,7 @@ def initCharacterStats(charactername):
                 intmod = get_modifier_value("intelligence",tempans,"character")
                 break 
             case _:
-                print("enter a valid number")        
+                print("enter a valid choice from negative, positive, or neutral")        
     while True:
         tempans = input("Is the character's wisdom modifier positive, negative or neutral?\n").strip().capitalize()
         match tempans:
@@ -211,7 +206,7 @@ def initCharacterStats(charactername):
                 wismod = get_modifier_value("wisdom",tempans,"character")
                 break 
             case _:
-                print("enter a valid number")
+                print("enter a valid choice from negative, positive, or neutral")
     while True:
         tempans = input("Is the character's charisma modifier positive, negative or neutral?\n").strip().capitalize()
         match tempans:
@@ -220,8 +215,11 @@ def initCharacterStats(charactername):
                 break 
             case _:
                 print("enter a valid number")
-    character_modifiers[charactername] = [strmod,dexmod,conmod,intmod,wismod,chamod]
-    for x,y in character_modifiers.items():
+    maxhealth[charactername] = health
+    max_spell_slots[charactername] = spell
+    spell_slots_left[charactername] = spell
+    character_stats[charactername] = [health,armorclass,strmod,dexmod,conmod,intmod,wismod,chamod]
+    for x,y in character_stats.items():
         print(x,y)
 def initCharacterName(characternum):
     while True:
@@ -297,7 +295,7 @@ def combat():
                     except:
                         print("enter a whole non zero number")
             incombat[key].append(roll + incombat[key][3])
-
+    print("Let your players roll their own initative")
 while True:
     numrequested = input("How many players are in your campaign?\n").strip()
     try:
@@ -316,11 +314,15 @@ while True:
     reply = input("What do you want to do?\n").strip().title()
     match reply:
         case "Maximum Health":
-            for x,y in health_stats.items():
+            for x,y in maxhealth.items():
                 print(x + "'s maximum health is",y)
+                time.sleep(0.5)
         case "Current Health":
-                    for x,y in current_health.items():
-                        print(x + "'s current health is",y)
+                    for x,y in character_stats.items():
+                        key = x
+                        currenthealth = character_stats[key][0]
+                        print(x + "'s current health is",currenthealth)
+                        time.sleep(0.5)
         case "Name Change":
               while True:
                     prev = input("choose a player name to modify\n").strip().title()
@@ -334,6 +336,16 @@ while True:
                         for x in name.keys():
                             print(x)
                             time.sleep(0.5)
+        case "AC":
+            for x,y in character_stats.items():
+                key = x
+                ac = character_stats[key][1]
+                print(x + "'s AC is",ac)
+                time.sleep(0.5)
+        case "Spell Slots":
+            for x,y in spell_slots_left.items():
+                print(x + " has " + y + " spell slots left!")
+                time.sleep(0.5)
         case "Help":
             print("Type help for help")
             print("type name change to change a players name")
@@ -341,7 +353,6 @@ while True:
             print("Type maximum health for all character's maximum healths")
             print("Type AC for all character's ACs")
             print("type spell slots to see how many spell slots a player has left")
-            print("type encounter to run an encounter")
             print("Type add enemy to add a new enemy")
             print("Type combat to start combat")
             print("Type d20 to roll  a d20")
