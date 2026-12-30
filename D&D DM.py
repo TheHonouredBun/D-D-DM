@@ -1,10 +1,32 @@
-import time, random, sqlite3
+import time, random, sys, sqlite3
 print("WELCOME TO DM HELP")
 name ={}
 maxhealth = {}
 character_stats = {}
 max_spell_slots = {}
 spell_slots_left = {}
+enemyactions = {
+    "Goblin":["Scimitar","Shortbow","Nimble Escape"],
+    "Skeleton":["Shortsword","Shortbow"],
+    "Zombie":["Zombie Slam","Undead Fortitude"],
+    "Bandit":["Scimitar","Light Crossbow"],
+    "Kobold":["Dagger","Sling", "Pack Tactics", "Sunlight Sensitivity"],
+    "Wolf":["Bite","Pack Tactics"]
+                }
+ActionCatalog ={
+    "Scimitar":"1d20 + STR or DEX mod + Proficency Bonus to hit, (1d6 + STR or DEX mods) slashing damage(can use either str or dex modifiers)",
+    "Shortbow":"1d20 + DEX mod + Proficency Bonus to hit, (1d6 + DEX mod) piercing damage(use dex modifier for both attack and damage)",
+    "Nimble Escape":"Lets you use either, disengage or hide as a bonus action",
+    "Shortsword":"1d20 + STR or DEX mod + Proficency Bonus to hit, (1d6 + STR or DEX mods) piercing damage(can use either str or dex modifiers)",
+    "Zombie Slam":"1d20 + STR mod + Proficency Bonus to hit, (1d6 + STR mod)",
+    "Undead Fortitude":"Whenever damage would kill the zombie instead roll a constituition saving throw with the number needed for it to be succesful(DC) being 5 + total damage taken including overkill.if successful survies on 1 hp",
+    "Light Crossbow":"1d20 + DEX mod + Proficency Bonus to hit, 1d8 Piercing + DEX mod. can only fire once per Action, Bonus Action, or Reaction",
+    "Dagger":"1d20 + STR or DEX mod + Proficency Bonus to hit, (1d4 + STR or DEX mod), Lets you use dexterity for a thrown ranged attack",
+    "Sling":"1d20 + DEX mod + Proficency Bonus to hit,(1d4 + DEX mod) bludgeoning damage",
+    "Pack Tactics":"gains advantage on attack rolls while an ally is",
+    "Sunlight Sensitivity":"Gives disadvantage for attack and sight based rolls while in direct sunlight or when the target is in direct sunlight",
+    "Bite":"1d20 + STR or DEX mod + Proficency Bonus, damage dice depends on creature please use google\nNote from developer:im too tired to put every possible instance in this app"
+                }
 enemy_catalog = {
     "Goblin":[7,15,-1,+2,+0,+0,-1,-1],
     "Skeleton":[13,13,+0,+2,+2,-2,-1,-3],
@@ -53,6 +75,23 @@ def get_modifier_value(type,state,kind = "enemy"):
             return(int("-" + str(modifier)))
     else:
         pass
+
+def add_to_action_catalog():
+    while True:
+        tempans =  input("What is the name of the action you are adding\n").strip().title()
+        if tempans != "":
+            break
+        else:
+            print("You got to name your action bro")
+    while True:
+        ans = input("what is " + tempans + " do?\n").strip().capitalize()
+        if tempans != "":
+            break
+        else:
+            print("there is no way you remember what" + tempans + "does without a description?")
+    ActionCatalog[tempans] = ans
+    return(tempans)
+
 def enemys():
     while True:
         enemyname = input("what is your enemy's name\n").strip().title()
@@ -133,21 +172,59 @@ def enemys():
                 break 
             case _:
                 print("enter a valid choice")
-    enemy_catalog[enemyname] = [enemyhealth,enemyAC,strmod,dexmod,conmod,intmod,wismod,chamod]
     for x,y in enemy_catalog.items():
         print(x,y)
-def initCharacterStats(charactername):
     while True:
-        health = input("What is the maximum health of " + charactername + "?\n").strip()
+        ans = input("how many actions does your " + enemyname + " have?\n").strip()
         try:
-            health = int(health)
+            ans = int(ans)
         except:
             pass
         try:
-            if health > 0:
-                    break
+            if ans > 0:
+                break            
         except:
-            print("Enter a whole non zero number")
+            print("Enter a non zero whole number\nP.S. What's the point of an enemy that can't do anything")
+    cnum = 0
+    while cnum < ans:
+        tempans = input("do you want to assign an existing action to the enemy or add a new one\nType 0 if you want to view a list of all currently defined enemy actions\nType 1 if you want to make a new action\nType 2 if you want to use an existing action\nType quit if you want to give up on making a new enemy").strip().capitalize()
+        ragebait = 0
+        while True:
+            match tempans:
+                case "0" | "1" | "2":
+                    break
+                case "Quit":
+                    return
+                case _:
+                    if ragebait == 0:
+                        print("Enter one of the acceptable responses listed")
+                    elif ragebait == 1:
+                        print("Enter one of the acceptable responses listed below")
+                    elif ragebait == 2:
+                        print("please enter one of the acceptable responses listed below")
+                    elif ragebait > 5:
+                        print("can you please enter one of the responses from below")
+                    elif ragebait > 9:
+                        print("ENTER A NUMBER OR IF YOU DONT WANT TO DO THIS TYPE Quit")
+                    elif ragebait > 15:
+                        print("you should enter a valid answer now")
+                    else:
+                        print("SHUT UP")
+                        sys.exit()
+        if tempans == "0":
+            for x,y in ActionCatalog:
+                print(x,y)
+        elif tempans == "1":
+            add_to_action_catalog()
+        else:
+            pass#ADD THIS FIRST THING TOMMOROW
+
+
+
+
+
+    enemy_catalog[enemyname] = [enemyhealth,enemyAC,strmod,dexmod,conmod,intmod,wismod,chamod]
+def initCharacterStats(charactername):
     while True:
         armorclass = input("What is the AC of " + charactername + "?\n").strip()
         try:
@@ -218,10 +295,9 @@ def initCharacterStats(charactername):
                 break 
             case _:
                 print("enter a valid number")
-    maxhealth[charactername] = health
     max_spell_slots[charactername] = spell
     spell_slots_left[charactername] = spell
-    character_stats[charactername] = [health,armorclass,strmod,dexmod,conmod,intmod,wismod,chamod]
+    character_stats[charactername] = [armorclass,strmod,dexmod,conmod,intmod,wismod,chamod]
     for x,y in character_stats.items():
         print(x,y)
 def initCharacterName(characternum):
@@ -325,8 +401,8 @@ def combat():
                         break
                 except:
                     print("enter a vaid result from a d20")
-            characterinitative[key] = (roll + character_stats[key][3])
-            initativeorder[roll + character_stats[key][3]] = key
+            characterinitative[key] = (roll + character_stats[key][2])
+            initativeorder[roll + character_stats[key][2]] = key
     print(initativeorder)
     initativeorder = dict(sorted(initativeorder.items(),reverse=True))
     print(initativeorder)
@@ -384,7 +460,6 @@ while True:
         case "Help":
             print("Type help for help")
             print("type name change to change a players name")
-            print("Type Current health for all character's current healths")
             print("Type maximum health for all character's maximum healths")
             print("Type AC for all character's ACs")
             print("type spell slots to see how many spell slots a player has left")
