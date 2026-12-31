@@ -438,14 +438,14 @@ def combat():
     print(initativeorder)
     for x,y in initativeorder.items():
         item = y
-        print("Its" + item + "'s turn to act")
+        print("Its " + item + "'s turn to act")
         if item in enemy_catalog.keys():
             print(item + " is an enemy")
             print("list of actions for " + item + " are listed below")
             for items in enemyactions[item]:
                 print(items)
         while True:
-            tempans = input("What do you want to do?(type help for a list of actions)").strip().title()
+            tempans = input("What do you want to do?(type help for a list of actions)\n").strip().title()
             match tempans:
                 case "Help":
                     print("Type action catalog for a list of actions and what they do")
@@ -457,7 +457,7 @@ def combat():
                     print("Type d4 to roll a d4")
                     print("Type End turn to end the turn and go onto the next person")
                     print("Type End combat to end the combat and go back to the main menu")
-                    print("search actions to search the action catalog for a specific action")
+                    print("Type search actions to search the action catalog for a specific action")
                     print("Type Saving throw to roll a saving throw")
                     print("Type modify enemy health to modify an enemy's health")
                     print("Type check hit to check if an attack would hit a player")
@@ -465,7 +465,7 @@ def combat():
                     for x,y in ActionCatalog.items():
                         print(x,y)
                 case "Search Actions":
-                    reply = input("What action are you looking for?")
+                    reply = input("What action are you looking for?\n")
                     if reply in ActionCatalog.keys():
                         print("Action found!\n /\\_/\\ \n( ^.^ )\n > ^ < ")
                         time.sleep(0.5)
