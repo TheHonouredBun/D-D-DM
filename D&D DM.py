@@ -1,7 +1,6 @@
 import time, random, sys, sqlite3
 print("WELCOME TO DM HELP")
 name ={}
-maxhealth = {}
 character_stats = {}
 max_spell_slots = {}
 spell_slots_left = {}
@@ -35,20 +34,19 @@ enemy_catalog = {
     "Kobold":[5,12,-2,+2,-1,-1,-2,-1],
     "Wolf":[11,13,+1,+2,+1,-4,+1,-2]
                  }
+#count from zero
+#data is stored in a format of [health,AC,strength modifier,dex modifier,consitution modifier,intelligence modifier,wisdom modifier, Charisma modifier]
 incombat =  {}
 numofc = 0
 d20 = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
 characterinitative = {}
 enemytags = {}
 
-#count from zero
-#data is stored in a format of [health,AC,strength modifier,dex modifier,consitution modifier,intelligence modifier,wisdom modifier, Charisma modifier]
 def rolld20():
     random.shuffle(d20)
     result = d20[1]
     print(result)
-    return result
-    
+    return result   
 def get_modifier_value(type,state,kind = "enemy"):
     match state:
         case "Positive" | "Negative":
@@ -75,7 +73,6 @@ def get_modifier_value(type,state,kind = "enemy"):
             return(int("-" + str(modifier)))
     else:
         pass
-
 def add_to_action_catalog():
     while True:
         tempans =  input("What is the name of the action you are adding\n").strip().title()
@@ -91,7 +88,6 @@ def add_to_action_catalog():
             print("there is no way you remember what" + tempans + "does without a description?")
     ActionCatalog[tempans] = ans
     return(tempans)
-
 def enemys():
     while True:
         enemyname = input("what is your enemy's name\n").strip().title()
@@ -114,7 +110,7 @@ def enemys():
         except:
             print("Enter a whole non zero number")
     while True:
-            enemyAC = input("What is", enemyname + "'s AC?\n").strip()
+            enemyAC = input("What is " + enemyname + "'s AC?\n").strip()
             try:
                 enemyAC = int(enemyAC)
             except:
@@ -157,7 +153,7 @@ def enemys():
             case _:
                 print("enter a valid choice")        
     while True:
-        tempans = input("Is the enemy's wisdom modifier positive, negative or neutral?\\n").strip().capitalize()
+        tempans = input("Is the enemy's wisdom modifier positive, negative or neutral?\n").strip().capitalize()
         match tempans:
             case "Positive" | "Negative" | "Neutral":
                 wismod = get_modifier_value("wisdom",tempans)
@@ -211,17 +207,21 @@ def enemys():
                     else:
                         print("SHUT UP")
                         sys.exit()
+                    ragebait += 1
+        enemyactions[enemyname] = []
         if tempans == "0":
-            for x,y in ActionCatalog:
+            for x,y in ActionCatalog.items():
                 print(x,y)
         elif tempans == "1":
-            add_to_action_catalog()
+            ins = add_to_action_catalog()
+            if ins in ActionCatalog.keys():
+                enemyactions[enemyname].append(ins)
         else:
-            pass#ADD THIS FIRST THING TOMMOROW
-
-
-
-
+            while True:
+                ins = input("What action do you want to assign to this enemy").strip().title()
+                if ins in ActionCatalog.keys():
+                    enemyactions[enemyname].append(ins)
+                    
 
     enemy_catalog[enemyname] = [enemyhealth,enemyAC,strmod,dexmod,conmod,intmod,wismod,chamod]
 def initCharacterStats(charactername):
@@ -406,6 +406,33 @@ def combat():
     print(initativeorder)
     initativeorder = dict(sorted(initativeorder.items(),reverse=True))
     print(initativeorder)
+def remove():
+    while True:
+        prev = input("choose a player name to modify\n").strip().title()
+        if prev in name.keys():
+            ans = input("Are you sure you want to do this?(Y/N)\n").strip().capitalize()
+            match ans:
+                case "Y" | "Yes":
+                    ans = input("Are you completly sure? This cannot be undone(Y/N)\n").strip().capitalize()
+                    match ans:
+                        case "Y" | "Yes":
+                            name.pop(prev)
+                            character_stats.pop(prev)
+                            max_spell_slots.pop(prev)
+                            print(prev + " was erased")
+                            break
+                        case "N" | "No":
+                            return()
+                case "N" | "No":
+                    return()
+        elif prev == "Quit":
+            return()
+        else:
+            print("choose a valid player name, current player names are listed below or type Quit to Quit")
+            time.sleep(0.5)
+            for x in name.keys():
+                print(x)
+                time.sleep(0.5)
 
 while True:
     numrequested = input("How many players are in your campaign?\n").strip()
@@ -424,22 +451,14 @@ while numofc < numrequested:
 while True:
     reply = input("What do you want to do?\n").strip().title()
     match reply:
-        case "Maximum Health":
-            for x,y in maxhealth.items():
-                print(x + "'s maximum health is",y)
-                time.sleep(0.5)
-        case "Current Health":
-                    for x,y in character_stats.items():
-                        key = x
-                        currenthealth = character_stats[key][0]
-                        print(x + "'s current health is",currenthealth)
-                        time.sleep(0.5)
         case "Name Change":
               while True:
                     prev = input("choose a player name to modify\n").strip().title()
                     if prev in name.keys():
                         new = input("⬇ Type new name below ⬇\n")
                         name[new] = name.pop(prev)
+                        character_stats[new] = character_stats.pop(prev)
+                        max_spell_slots[new] = max_spell_slots.pop(prev)
                         break
                     else:
                         print("choose a valid player name, current player names are listed below")
@@ -460,20 +479,28 @@ while True:
         case "Help":
             print("Type help for help")
             print("type name change to change a players name")
-            print("Type maximum health for all character's maximum healths")
             print("Type AC for all character's ACs")
             print("type spell slots to see how many spell slots a player has left")
             print("Type add enemy to add a new enemy")
             print("Type combat to start combat")
             print("Type d20 to roll  a d20")
+            print("Type Add player to add a new player")
+            print("Type remove player to remove an exisiting player")
         case "Add Enemy":
             enemys()
+        case "Add Player":
+            initCharacterName()
+        case "Remove Player":
+            remove()   
         case "D20":
             rolld20()
         case "Combat":
             combat()
         case "End":#put as second to last case
             print("Thanks to https://patorjk.com/software for the ascii text")
+            print("GOOD BYE")
             break
         case _:
             print("Enter applicable action. Type help for a list of applicable actions")
+input("")
+sys.exit()
