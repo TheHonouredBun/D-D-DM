@@ -39,14 +39,44 @@ enemy_catalog = {
 incombat =  {}
 numofc = 0
 d20 = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
+d12 = [1,2,3,4,5,6,7,8,9,10,11,12]
+d10 = [1,2,3,4,5,6,7,8,9,10]
+d8 = [1,2,3,4,5,6,7,8]
+d6 = [1,2,3,4,5,6]
+d4 = [1,2,3,4]
 characterinitative = {}
 enemytags = {}
 
 def rolld20():
     random.shuffle(d20)
     result = d20[1]
-    print(result)
-    return result   
+    print("You rolled a " + str(result))
+    return(result)  
+def rolld12():
+    random.shuffle(d12)
+    result = d12[1]
+    print("You rolled a " + str(result))
+    return(result)
+def rolld10():
+    random.shuffle(d10)
+    result = d10[1]
+    print("You rolled a " + str(result))
+    return(result)
+def rolld8():
+    random.shuffle(d8)
+    result = d8[1]
+    print("You rolled a " + str(result))
+    return(result)
+def rolld6():
+    random.shuffle(d6)
+    result = d20[1]
+    print("You rolled a " + str(result))
+    return(result)
+def rolld4():
+    random.shuffle(d4)
+    result = d4[1]
+    print("You rolled a " + str(result))
+    return(result)
 def get_modifier_value(type,state,kind = "enemy"):
     match state:
         case "Positive" | "Negative":
@@ -311,7 +341,6 @@ def initCharacterName(characternum):
             print("Enter a valid name")
 def combat():
     initativeorder = {}
-    enemytags = {}
     cnum = 0
     while True:
         enemynum = input("How many enemies are in combat?\n").strip()
@@ -419,9 +448,17 @@ def combat():
             match tempans:
                 case "Help":
                     print("Type action catalog for a list of actions and what they do")
+                    print("Type d20 to roll a d20")
+                    print("Type d12 to roll a d12")
+                    print("Type d10 to roll a d10")
+                    print("Type d8 to roll a d8")
+                    print("Type d6 to roll a d6")
+                    print("Type d4 to roll a d4")
                     print("Type End turn to end the turn and go onto the next person")
                     print("Type End combat to end the combat and go back to the main menu")
                     print("search actions to search the action catalog for a specific action")
+                    print("Type Saving throw to roll a saving throw")
+                    print("Type modify enemy health to modify an enemy's health")
                 case "Action Catalog":
                     for x,y in ActionCatalog.items():
                         print(x,y)
@@ -443,10 +480,198 @@ def combat():
                 case "End Combat":
                     print("End of combat")
                     return()
-                case "rolld20":
-                    print(str(rolld20()))
+                case "D20":
+                    rolld20()
+                case "D12":
+                    rolld12()
+                case "D10":
+                    rolld10()
+                case "D8":
+                    rolld8()
+                case "D6":
+                    rolld6()
+                case "D4":
+                    rolld4()
                 case "Saving Throw":
-                    pass#do this first thing tommorow
+                    while True:
+                        isc = False
+                        c = input("Who do you want to roll a saving throw for(Enter the tag of the enemy if rolling a saving throw for an enemy)").strip().title()
+                        if c in name.keys():
+                             print("You can roll a saving throw for " + c)
+                             isc = True
+                             break
+                        if c in incombat.keys():
+                             print("You can roll a saving throw for " + c)
+                             break
+                    while True:
+                        temp = input("What kind of saving throw do you want to roll").strip().title()
+                        match temp:
+                            case "Strength" | "Dexterity" | "Constituition" | "Intelligence" | "Wisdom" | "Charisma":
+                                match temp:
+                                    case "Strength":
+                                        temp = "STR"
+                                    case "Dexterity":
+                                        temp = "DEX"
+                                    case "Constituition":
+                                        temp = "CON"
+                                    case "Intelligence":
+                                        temp = "INT"
+                                    case "Wisdom":
+                                        temp = "WIS"
+                                    case "Charisma":
+                                        temp = "CHA"
+                                break
+                            case "STR" | "DEX" | "CON" | "INT" | "WIS" | "CHA":
+                                break
+                            case _:
+                                print("Enter a valid saving throw from list below")
+                                print("Strength")
+                                print("Dexterity")
+                                print("Constituition")
+                                print("Intelligence")
+                                print("Wisdom")
+                                print("Charisma")
+                    while True:
+                        t = input("Are there any additional modifiers you would like to add to this saving throw(Y/N)").strip().capitalize()
+                        match t:
+                            case "Y" | "Yes":
+                                t = "Y"
+                                break
+                            case "N" | "No":
+                                t = "N"
+                                break
+                            case _:
+                                print("Enter either Y/N")
+                    if t == "Y":
+                        while True:
+                            tempans = input("Is the modifier positive, negative?\n").strip().capitalize()
+                            match tempans:
+                                case "Positive" | "Negative" :
+                                    break 
+                                case _:
+                                    print("enter a valid choice")        
+                        while True:
+                            modifier = input("What is the modifier(the number like if the modifier was +2 you would input 2)\n").strip()
+                            try:
+                                modifier = int(modifier)
+                            except:
+                                pass
+                            try:
+                                if modifier > 0:
+                                    break
+                            except:
+                                print("Enter a whole non zero number")  
+                        if tempans == "Positive":
+                            modifier = int("+" + str(modifier))
+                        if tempans == "Negative":
+                            modifier = int("-" + str(modifier))
+                    if temp == "STR":
+                        if isc:
+                            r = rolld20()
+                            dr = r + character_stats[c][2] + modifier
+                            print( "they rolled a " + str(dr))
+                        else:
+                            r = rolld20()
+                            dr = r + enemy_catalog[c][3] + modifier
+                            print( "they rolled a " + str(dr))
+                    elif temp == "DEX":
+                        if isc:
+                            r = rolld20()
+                            dr = r + character_stats[c][3] + modifier
+                            print( "they rolled a " + str(dr))
+                        else:
+                            r = rolld20()
+                            dr = r + enemy_catalog[c][4] + modifier
+                            print( "they rolled a " + str(dr))
+                    elif temp == "CON":
+                        if isc:
+                            r = rolld20()
+                            dr = r + character_stats[c][4] + modifier
+                            print( "they rolled a " + str(dr))
+                        else:
+                            r = rolld20()
+                            dr = r + enemy_catalog[c][5] + modifier
+                            print( "they rolled a " + str(dr))
+                    elif temp == "INT":
+                        if isc:
+                            r = rolld20()
+                            dr = r + character_stats[c][5] + modifier
+                            print( "they rolled a " + str(dr))
+                        else:
+                            r = rolld20()
+                            dr = r + enemy_catalog[c][6] + modifier
+                            print( "they rolled a " + str(dr))
+                    elif temp == "WIS":
+                        if isc:
+                            r = rolld20()
+                            dr = r + character_stats[c][6] + modifier
+                            print( "they rolled a " + str(dr))
+                        else:
+                            r = rolld20()
+                            dr = r + enemy_catalog[c][7] + modifier
+                            print( "they rolled a " + str(dr))
+                    else:
+                        if isc:
+                            r = rolld20()
+                            dr = r + character_stats[c][7] + modifier
+                            print( "they rolled a " + str(dr))
+                        else:
+                            r = rolld20()
+                            dr = r + enemy_catalog[c][8] + modifier
+                            print( "they rolled a " + str(dr))
+                case "Modify Enemy Health":
+                    while True:
+                        e = input("What enemy's health do you want to modify(input their tag)").strip().title()
+                        if e == "Quit":
+                            break
+                        elif e in incombat:
+                            break
+                        else:
+                            print("Type one of the enemy tags from below to modify their health or type quit to quit")
+                            for x in incombat.keys():
+                                print(x)
+                    while True: 
+                        ans = "" 
+                        if e == "Quit":
+                            break
+                        ans = input("Do you want to add or remove health from an enemy").strip().capitalize()
+                        if ans == "Add" or ans == "Remove":
+                            break
+                        else:
+                            print("Choose either add or remove")
+                            time.sleep(0.7)
+                    if ans == "Add":
+                        while True:
+                            inp = input("How much health do you want to add")
+                            try:
+                                inp = int(inp)
+                            except:
+                                pass
+                            try:
+                                if inp > 0:
+                                    break
+                            except:
+                                print("enter a non zero whole number")
+                        incombat[e][0] += inp
+                    elif ans == "Remove":
+                        while True:    
+                            print("How much health do you want to remove")
+                            inp = input("they have " + str(incombat[e][0]))
+                            try:
+                                inp = int(inp)
+                            except:
+                                pass
+                            try:
+                                if inp > 0:
+                                    break
+                            except:
+                                print("enter a non zero whole number")
+                        incombat[e][0] -= inp
+                        if incombat[e][0] < 1:
+                            incombat.pop(e)
+                            print(e + " died")
+                    else:
+                        pass
                 case _:
                     print("Enter an action that is listed in the help list. to see the list of actions that work type Help")
 def remove():
@@ -526,7 +751,12 @@ while True:
             print("type spell slots to see how many spell slots a player has left")
             print("Type add enemy to add a new enemy")
             print("Type combat to start combat")
-            print("Type d20 to roll  a d20")
+            print("Type d20 to roll a d20")
+            print("Type d12 to roll a d12")
+            print("Type d10 to roll a d10")
+            print("Type d8 to roll a d8")
+            print("Type d6 to roll a d6")
+            print("Type d4 to roll a d4")
             print("Type Add player to add a new player")
             print("Type remove player to remove an exisiting player")
         case "Add Enemy":
@@ -537,11 +767,21 @@ while True:
             remove()   
         case "D20":
             rolld20()
+        case "D12":
+            rolld12()
+        case "D10":
+            rolld10()
+        case "D8":
+            rolld8()
+        case "D6":
+            rolld6()
+        case "D4":
+            rolld4()
         case "Combat":
             combat()
         case "End":#put as second to last case
             print("Thanks to https://patorjk.com/software for the ascii text")
-            print("Thanks to meli from voyage for help with what i should include")
+            print("Thanks to meli from voyage for help with what I should include")
             print("GOOD BYE")
             break
         case _:
