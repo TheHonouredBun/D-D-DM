@@ -406,6 +406,49 @@ def combat():
     print(initativeorder)
     initativeorder = dict(sorted(initativeorder.items(),reverse=True))
     print(initativeorder)
+    for x,y in initativeorder.items():
+        item = y
+        print("Its" + item + "'s turn to act")
+        if item in enemy_catalog.keys():
+            print(item + " is an enemy")
+            print("list of actions for " + item + " are listed below")
+            for items in enemyactions[item]:
+                print(items)
+        while True:
+            tempans = input("What do you want to do?(type help for a list of actions)").strip().title()
+            match tempans:
+                case "Help":
+                    print("Type action catalog for a list of actions and what they do")
+                    print("Type End turn to end the turn and go onto the next person")
+                    print("Type End combat to end the combat and go back to the main menu")
+                    print("search actions to search the action catalog for a specific action")
+                case "Action Catalog":
+                    for x,y in ActionCatalog.items():
+                        print(x,y)
+                case "Search Actions":
+                    reply = input("What action are you looking for?")
+                    if reply in ActionCatalog.keys():
+                        print("Action found!\n /\\_/\\ \n( ^.^ )\n > ^ < ")
+                        time.sleep(0.5)
+                        for items in ActionCatalog[reply]:
+                            print(items)
+                            time.sleep(1)
+                            print("I hope that was helpful")
+                    else:
+                        print("Could not find an action named " + reply)
+                case "End Turn":
+                    print("end of turn")
+                    time.sleep(0.5)
+                    break
+                case "End Combat":
+                    print("End of combat")
+                    return()
+                case "rolld20":
+                    print(str(rolld20()))
+                case "Saving Throw":
+                    pass#do this first thing tommorow
+                case _:
+                    print("Enter an action that is listed in the help list. to see the list of actions that work type Help")
 def remove():
     while True:
         prev = input("choose a player name to modify\n").strip().title()
@@ -449,7 +492,7 @@ while numofc < numrequested:
     numofc += 1
     initCharacterName(str(numofc))
 while True:
-    reply = input("What do you want to do?\n").strip().title()
+    reply = input("What do you want to do?(type help for a list of actions)?\n").strip().title()
     match reply:
         case "Name Change":
               while True:
@@ -498,6 +541,7 @@ while True:
             combat()
         case "End":#put as second to last case
             print("Thanks to https://patorjk.com/software for the ascii text")
+            print("Thanks to meli from voyage for help with what i should include")
             print("GOOD BYE")
             break
         case _:
