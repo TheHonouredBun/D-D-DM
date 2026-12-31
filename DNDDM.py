@@ -69,7 +69,7 @@ def rolld8():
     return(result)
 def rolld6():
     random.shuffle(d6)
-    result = d20[1]
+    result = d6[1]
     print("You rolled a " + str(result))
     return(result)
 def rolld4():
