@@ -342,6 +342,7 @@ def initCharacterName(characternum):
 def combat():
     initativeorder = {}
     cnum = 0
+    incombat = {}
     while True:
         enemynum = input("How many enemies are in combat?\n").strip()
         try:
@@ -459,6 +460,7 @@ def combat():
                     print("search actions to search the action catalog for a specific action")
                     print("Type Saving throw to roll a saving throw")
                     print("Type modify enemy health to modify an enemy's health")
+                    print("Type check hit to check if an attack would hit a player")
                 case "Action Catalog":
                     for x,y in ActionCatalog.items():
                         print(x,y)
@@ -672,6 +674,38 @@ def combat():
                             print(e + " died")
                     else:
                         pass
+                case "Check Hit":
+                    while True:
+                        temp = input("who are you checking the AC for(Type in the tag for the enemy)")
+                        isc = False
+                        if temp in enemy_catalog.keys():
+                            break
+                        elif temp in name.keys():
+                            isc = True
+                            break
+                        else:
+                            print("Enter an actual player name or enemy tag")
+                    while True:
+                        inp = input("what is the roll + modifiers for the attack to hit")
+                        try:
+                            inp = int(inp)
+                        except:
+                            pass
+                        try:
+                            if inp > 0:
+                                break
+                        except:
+                            print("enter a whole non zero number")
+                    if isc:
+                        if character_stats[temp][0] > inp:
+                            print("That doesn't hit")
+                        else: 
+                            print("That hits")
+                    else:
+                        if incombat[temp][1] > inp:
+                            print("That doesn't hit")
+                        else: 
+                            print("That hits use modify health to deal damage to this enemy")
                 case _:
                     print("Enter an action that is listed in the help list. to see the list of actions that work type Help")
 def remove():
